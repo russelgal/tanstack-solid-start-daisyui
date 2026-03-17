@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: light, dark, nord, dracula, cyberpunk, valentine, aqua;
+}
+
+@plugin "@iconify/tailwind4" {
+  prefixes: solar, ph;
+  icon-selector: ".i-{prefix}-{name}";
+  scale: 1.2;
+}
+
+@layer base {
+  [class^="i-solar-"],
+  [class*=" i-solar-"],
+  [class^="i-ph-"],
+  [class*=" i-ph-"] {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1.2em;
+    height: 1.2em;
+    background-color: currentColor;
+    mask-image: var(--svg);
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    -webkit-mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+  }
+}
